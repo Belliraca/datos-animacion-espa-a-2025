@@ -13,13 +13,16 @@
             font-family: 'Inter', sans-serif;
         }
         
-        /* Paleta de Colores Sofisticada */
+        /* Paleta de Colores Dark & Sofisticada (Adaptada al ejemplo oscuro) */
         :root {
-            --color-primary: #1336f7; /* Azul Principal */
-            --color-accent-strong: #fe7862; /* Coral - para números y acentos principales */
-            --color-accent-secondary: #ffa436; /* Naranja - para gráficos y visualizaciones */
-            --color-background-soft: #ffe8e6; /* Fondo suave */
-            --color-background-light: #ffffff; /* Fondo claro */
+            --color-dark-bg: #1f2937; /* Base Dark Slate */
+            --color-card-bg: #2d3748; /* Fondo de las tarjetas y contenedores (Gris Oscuro) */
+            --color-text-light: #e2e8f0; /* Texto principal (Blanco suave) */
+            
+            --color-primary: #1336f7; /* Azul Brillante - SOLO para el botón activo */
+            --color-primary-light: #38bdf8; /* Azul Claro/Sky-400 - para texto y métricas */
+            --color-accent-strong: #fe7862; /* Coral - para métricas principales */
+            --color-accent-secondary: #ffa436; /* Naranja - para gráficos */
         }
 
         .animate-fadeIn {
@@ -30,25 +33,26 @@
             to { opacity: 1; transform: translateY(0); }
         }
         
-        /* Estilos de Tarjeta Elevada y Moderna */
+        /* Estilos de Tarjeta Elevada y Moderna (Adaptado a oscuro) */
         .card {
-            background-color: var(--color-background-light);
-            border-radius: 2rem; /* Bordes muy redondeados */
-            box-shadow: 0 15px 30px -5px rgba(19, 54, 247, 0.1), 0 5px 10px -5px rgba(0, 0, 0, 0.05); /* Sombra con toque de color primario */
+            background-color: var(--color-card-bg);
+            color: var(--color-text-light); /* Texto claro sobre fondo oscuro */
+            border-radius: 1.5rem; /* Bordes redondeados */
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4); /* Sombra más oscura */
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         .card:hover {
-            transform: translateY(-5px); 
-            box-shadow: 0 20px 40px -10px rgba(19, 54, 247, 0.2); 
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.6); 
         }
 
-        /* Estilos de Pestañas tipo "Pill" */
+        /* Estilos de Pestañas tipo "Pill" (Adaptado a oscuro) */
         .tab-nav {
-            background-color: var(--color-background-light);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            background-color: var(--color-card-bg); /* Mismo color que la tarjeta */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
         .tab-button {
-            color: #333;
+            color: var(--color-text-light); 
             transition: background-color 0.3s, color 0.3s;
         }
         .tab-active {
@@ -58,34 +62,35 @@
         }
     </style>
 </head>
-<!-- Fondo general más suave -->
-<body class="bg-[var(--color-background-soft)] min-h-screen p-4 sm:p-8">
+<!-- Fondo general oscuro -->
+<body class="bg-[var(--color-dark-bg)] min-h-screen p-4 sm:p-8">
 
     <div id="app" class="max-w-6xl mx-auto">
         
         <!-- Encabezado Principal -->
-        <header class="text-center mb-12 p-8 bg-[var(--color-background-light)] rounded-3xl shadow-2xl">
-            <h1 class="text-5xl sm:text-6xl font-extrabold text-[var(--color-primary)]">
+        <header class="text-center mb-12 p-8 bg-[var(--color-card-bg)] rounded-3xl shadow-2xl">
+            <!-- Título principal ahora en blanco -->
+            <h1 class="text-5xl sm:text-6xl font-extrabold text-[var(--color-text-light)]">
                 ANIMACIÓN ESPAÑOLA: Data Insights 🚀
             </h1>
-            <p class="mt-3 text-xl text-gray-700">
+            <p class="mt-3 text-xl text-gray-400">
                 Análisis del sector
             </p>
         </header>
 
         <!-- Navegación por Pestañas (Interacción Principal) -->
         <nav class="flex flex-wrap justify-center gap-2 mb-10 p-2 tab-nav rounded-full">
-            <button onclick="showSection('economia')" class="tab-button px-6 py-3 rounded-full text-base font-semibold bg-white text-gray-700 tab-active" data-section="economia">
-                💰 Economía y Finanzas
+            <button onclick="showSection('economia')" class="tab-button px-6 py-3 rounded-full text-base font-semibold bg-[var(--color-card-bg)] tab-active" data-section="economia">
+                Economía y Finanzas
             </button>
-            <button onclick="showSection('empleo')" class="tab-button px-6 py-3 rounded-full text-base font-semibold bg-white text-gray-700" data-section="empleo">
-                👨‍💻 Empleo y Talento
+            <button onclick="showSection('empleo')" class="tab-button px-6 py-3 rounded-full text-base font-semibold bg-[var(--color-card-bg)]" data-section="empleo">
+                Empleo y Talento
             </button>
-            <button onclick="showSection('geografia')" class="tab-button px-6 py-3 rounded-full text-base font-semibold bg-white text-gray-700" data-section="geografia">
-                🗺️ Concentración Regional
+            <button onclick="showSection('geografia')" class="tab-button px-6 py-3 rounded-full text-base font-semibold bg-[var(--color-card-bg)]" data-section="geografia">
+                Concentración Regional
             </button>
-            <button onclick="showSection('hitos')" class="tab-button px-6 py-3 rounded-full text-base font-semibold bg-white text-gray-700" data-section="hitos">
-                🌟 Logros Históricos
+            <button onclick="showSection('hitos')" class="tab-button px-6 py-3 rounded-full text-base font-semibold bg-[var(--color-card-bg)]" data-section="hitos">
+                Logros Históricos
             </button>
         </nav>
 
@@ -94,49 +99,52 @@
 
             <!-- Sección 1: Economía y Cifras (Default/Initial View) -->
             <section id="economia" class="data-section grid grid-cols-1 md:grid-cols-2 lg:col-span-3 gap-6">
-                <!-- Tarjeta 1: Facturación Total -->
+                <!-- Tarjeta 1: Facturación Total (Coral) -->
                 <div class="card p-8 lg:p-10">
-                    <h2 class="text-xl font-bold text-gray-500 mb-2">Facturación (2023)</h2>
+                    <h2 class="text-xl font-bold text-gray-400 mb-2">Facturación (2023)</h2>
                     <p class="text-6xl font-extrabold text-[var(--color-accent-strong)]">€604M</p>
-                    <p class="text-gray-600 mt-2">Movimiento económico total del sector.</p>
+                    <p class="text-gray-400 mt-2">Movimiento económico total del sector.</p>
                 </div>
                 
-                <!-- Tarjeta 2: Retorno de la Inversión Pública -->
+                <!-- Tarjeta 2: Retorno de la Inversión Pública (Azul Claro) -->
                 <div class="card p-8 lg:p-10">
-                    <h2 class="text-xl font-bold text-gray-500 mb-2">ROI Público</h2>
-                    <p class="text-6xl font-extrabold text-[var(--color-primary)]">16X</p>
-                    <p class="text-gray-600 mt-2">El Estado recauda 16€ por cada 1€ invertido en ayudas.</p>
+                    <h2 class="text-xl font-bold text-gray-400 mb-2">ROI Público</h2>
+                    <p class="text-6xl font-extrabold text-[var(--color-primary-light)]">16X</p>
+                    <p class="text-gray-400 mt-2">El Estado recauda 16€ por cada 1€ invertido en ayudas.</p>
                 </div>
 
-                <!-- Tarjeta 3: Exportación -->
+                <!-- Tarjeta 3: Exportación (Naranja) -->
                 <div class="card p-8 lg:p-10 lg:col-span-1">
-                    <h2 class="text-xl font-bold text-gray-500 mb-4">Exportación Global</h2>
+                    <h2 class="text-xl font-bold text-gray-400 mb-4">Exportación Global</h2>
                     <p class="text-5xl font-extrabold text-[var(--color-accent-secondary)] mb-4">70%</p>
                     <!-- Barra de progreso visual con acento naranja -->
-                    <div class="w-full bg-gray-200 rounded-full h-4">
+                    <div class="w-full bg-gray-600 rounded-full h-4">
                         <div class="bg-[var(--color-accent-secondary)] h-4 rounded-full transition-all duration-700 ease-out" style="width: 70%"></div>
                     </div>
-                    <p class="text-sm text-gray-500 mt-3">Producciones que llegan a mercados internacionales (América, Asia).</p>
+                    <p class="text-sm text-gray-400 mt-3">Producciones que llegan a mercados internacionales (América, Asia).</p>
                 </div>
 
-                <!-- Tarjeta 4: Estructura Empresarial (Más detallada) -->
+                <!-- Tarjeta 4: Estructura Empresarial (Azul Claro en texto) -->
                 <div class="card p-8 lg:p-10 md:col-span-2 lg:col-span-2">
-                    <h2 class="text-2xl font-bold text-[var(--color-primary)] mb-5">Estructura de Empresas (310 Total)</h2>
+                    <!-- Subtítulo en blanco -->
+                    <h2 class="text-2xl font-bold text-[var(--color-text-light)] mb-5">Estructura de Empresas (310 Total)</h2>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <p class="text-4xl font-extrabold text-gray-700">75%</p>
-                            <p class="text-sm text-gray-500">Son microempresas (base del sector).</p>
-                            <!-- Mini-barra -->
-                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                            <!-- Cifra en blanco -->
+                            <p class="text-4xl font-extrabold text-[var(--color-text-light)]">75%</p>
+                            <p class="text-sm text-gray-400">Son microempresas (base del sector).</p>
+                            <!-- Mini-barra en Coral -->
+                            <div class="w-full bg-gray-600 rounded-full h-2 mt-2">
                                 <div class="bg-[var(--color-accent-strong)] h-2 rounded-full" style="width: 75%"></div>
                             </div>
                         </div>
                         <div>
-                            <p class="text-4xl font-extrabold text-gray-700">4.8%</p>
-                            <p class="text-sm text-gray-500">Facturan más de 1M€. (Concentran el grueso de la producción).</p>
-                             <!-- Mini-barra -->
-                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                            <!-- Cifra en blanco -->
+                            <p class="text-4xl font-extrabold text-[var(--color-text-light)]">4.8%</p>
+                            <p class="text-sm text-gray-400">Facturan más de 1M€. (Concentran el grueso de la producción).</p>
+                             <!-- Mini-barra en Naranja -->
+                            <div class="w-full bg-gray-600 rounded-full h-2 mt-2">
                                 <div class="bg-[var(--color-accent-secondary)] h-2 rounded-full" style="width: 4.8%"></div>
                             </div>
                         </div>
@@ -148,21 +156,22 @@
             <section id="empleo" class="data-section grid grid-cols-1 md:grid-cols-2 lg:col-span-3 gap-6 hidden">
                 <!-- Tarjeta 1: Empleos y Salario -->
                 <div class="card p-8 lg:p-10 lg:col-span-2">
-                    <h2 class="text-2xl font-bold text-gray-500 mb-4">Talento y Estabilidad</h2>
+                    <!-- Subtítulo en blanco -->
+                    <h2 class="text-2xl font-bold text-[var(--color-text-light)] mb-4">Talento y Estabilidad</h2>
                     <div class="flex flex-wrap gap-8 items-center">
                         <div>
-                            <p class="text-xl text-gray-500">Empleos directos</p>
+                            <p class="text-xl text-gray-400">Empleos directos (Coral)</p>
                             <p class="text-6xl font-extrabold text-[var(--color-accent-strong)]">5,800</p>
                         </div>
-                        <div class="h-20 w-px bg-gray-200 hidden sm:block"></div>
+                        <div class="h-20 w-px bg-gray-600 hidden sm:block"></div>
                         <div>
-                            <p class="text-xl text-gray-500">Salario Promedio</p>
-                            <p class="text-6xl font-extrabold text-[var(--color-primary)]">€32K</p>
-                            <p class="text-sm text-gray-500">vs €24K de la media nacional</p>
+                            <p class="text-xl text-gray-400">Salario Promedio (Azul Claro)</p>
+                            <p class="text-6xl font-extrabold text-[var(--color-primary-light)]">€32K</p>
+                            <p class="text-sm text-gray-400">vs €24K de la media nacional</p>
                         </div>
-                        <div class="h-20 w-px bg-gray-200 hidden sm:block"></div>
+                        <div class="h-20 w-px bg-gray-600 hidden sm:block"></div>
                         <div>
-                            <p class="text-xl text-gray-500">Contratos Fijos</p>
+                            <p class="text-xl text-gray-400">Contratos Fijos (Naranja)</p>
                             <p class="text-6xl font-extrabold text-[var(--color-accent-secondary)]">75%</p>
                         </div>
                     </div>
@@ -170,54 +179,57 @@
 
                 <!-- Tarjeta 2: Paridad de Género -->
                 <div class="card p-8 lg:p-10 lg:col-span-1">
-                    <h2 class="text-xl font-bold text-gray-500 mb-4">Paridad de Género</h2>
+                    <h2 class="text-xl font-bold text-gray-400 mb-4">Paridad de Género</h2>
                     <div class="flex justify-between items-center mb-4">
-                        <span class="font-bold text-[var(--color-primary)]">Hombres: 58%</span>
+                        <!-- Hombres en Azul Claro -->
+                        <span class="font-bold text-[var(--color-primary-light)]">Hombres: 58%</span>
+                        <!-- Mujeres en Coral -->
                         <span class="font-bold text-[var(--color-accent-strong)]">Mujeres: 42%</span>
                     </div>
                     <!-- Barra dual para paridad -->
                     <div class="w-full flex h-6 rounded-full overflow-hidden">
-                        <div class="bg-[var(--color-primary)] h-6 transition-all duration-700 ease-out" style="width: 58%"></div>
+                        <div class="bg-[var(--color-primary-light)] h-6 transition-all duration-700 ease-out" style="width: 58%"></div>
                         <div class="bg-[var(--color-accent-strong)] h-6 transition-all duration-700 ease-out" style="width: 42%"></div>
                     </div>
-                    <p class="text-sm text-gray-500 mt-3">Rumbo a la igualdad laboral en la industria.</p>
+                    <p class="text-sm text-gray-400 mt-3">Rumbo a la igualdad laboral en la industria.</p>
                 </div>
             </section>
 
             <!-- Sección 3: Concentración Geográfica (Hidden by default) -->
             <section id="geografia" class="data-section grid grid-cols-1 lg:col-span-3 gap-6 hidden">
                 <div class="card p-8 lg:p-10 lg:col-span-3">
-                    <h2 class="text-3xl font-bold text-[var(--color-primary)] mb-6">Concentración Geográfica (81% de la Facturación)</h2>
+                    <!-- Subtítulo en blanco -->
+                    <h2 class="text-3xl font-bold text-[var(--color-text-light)] mb-6">Concentración Geográfica (81% de la Facturación)</h2>
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <!-- Madrid -->
-                        <div class="text-center p-4 bg-gray-50 rounded-xl">
-                            <p class="text-6xl font-extrabold text-red-600">57%</p>
-                            <p class="text-xl font-semibold text-gray-700 mt-1">Madrid</p>
-                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
-                                <div class="bg-red-500 h-2 rounded-full" style="width: 57%"></div>
+                        <div class="text-center p-4 bg-gray-700 rounded-xl">
+                            <p class="text-6xl font-extrabold text-red-400">57%</p>
+                            <p class="text-xl font-semibold text-gray-200 mt-1">Madrid</p>
+                            <div class="w-full bg-gray-600 rounded-full h-2 mt-2">
+                                <div class="bg-red-400 h-2 rounded-full" style="width: 57%"></div>
                             </div>
                         </div>
-                        <!-- Barcelona -->
-                        <div class="text-center p-4 bg-gray-50 rounded-xl">
-                            <p class="text-6xl font-extrabold text-blue-600">24%</p>
-                            <p class="text-xl font-semibold text-gray-700 mt-1">Barcelona</p>
-                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
-                                <div class="bg-blue-500 h-2 rounded-full" style="width: 24%"></div>
+                        <!-- Barcelona (Azul Claro) -->
+                        <div class="text-center p-4 bg-gray-700 rounded-xl">
+                            <p class="text-6xl font-extrabold text-[var(--color-primary-light)]">24%</p>
+                            <p class="text-xl font-semibold text-gray-200 mt-1">Barcelona</p>
+                            <div class="w-full bg-gray-600 rounded-full h-2 mt-2">
+                                <div class="bg-[var(--color-primary-light)] h-2 rounded-full" style="width: 24%"></div>
                             </div>
                         </div>
-                        <!-- Canarias -->
-                        <div class="text-center p-4 bg-gray-50 rounded-xl">
+                        <!-- Canarias (Naranja) -->
+                        <div class="text-center p-4 bg-gray-700 rounded-xl">
                             <p class="text-6xl font-extrabold text-[var(--color-accent-secondary)]">3.1%</p>
-                            <p class="text-xl font-semibold text-gray-700 mt-1">Canarias</p>
-                            <p class="text-xs text-gray-500">(Ventajas Fiscales)</p>
-                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                            <p class="text-xl font-semibold text-gray-200 mt-1">Canarias</p>
+                            <p class="text-xs text-gray-400">(Ventajas Fiscales)</p>
+                            <div class="w-full bg-gray-600 rounded-full h-2 mt-2">
                                 <div class="bg-[var(--color-accent-secondary)] h-2 rounded-full" style="width: 3.1%"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-8 text-center text-sm text-gray-500 border-t pt-4">
+                    <div class="mt-8 text-center text-sm text-gray-400 border-t border-gray-700 pt-4">
                         La "España vaciada" tiene una presencia casi nula.
                     </div>
                 </div>
@@ -225,43 +237,54 @@
 
             <!-- Sección 4: Hitos y Historia (Hidden by default) -->
             <section id="hitos" class="data-section grid grid-cols-1 md:grid-cols-2 lg:col-span-3 gap-6 hidden">
-                <!-- Tarjeta 1: Robot Dreams (Destacado) -->
-                <div class="card p-8 lg:p-10 md:col-span-2 bg-[var(--color-background-soft)] border-4 border-[var(--color-accent-strong)]">
-                    <h2 class="text-2xl font-bold text-[var(--color-accent-strong)] mb-2">Caso de Éxito: Robot Dreams (2024)</h2>
-                    <p class="text-5xl font-extrabold text-[var(--color-primary)] mb-3">$5M</p>
-                    <p class="text-xl text-gray-600">Presupuesto con el que compitió en los Oscar contra producciones de $150M, demostrando la calidad del talento español.</p>
+                <!-- Nueva Tarjeta: Planet 51 (Naranja) -->
+                <div class="card p-8 lg:p-10 md:col-span-1">
+                    <h2 class="text-2xl font-bold text-[var(--color-accent-secondary)] mb-2">Récord Histórico de Presupuesto</h2>
+                    <p class="text-5xl font-extrabold text-[var(--color-text-light)] leading-tight">€55M</p>
+                    <p class="text-xl text-gray-400 mt-1 mb-3">La cifra más alta para una película de animación española: Planet 51 (2009).</p>
+                    <p class="text-sm text-gray-500">Desarrollada por Ilion Animation Studios, reunió a más de 300 profesionales.</p>
                 </div>
 
-                <!-- Tarjeta 2: Hitos Oscar -->
+                <!-- Tarjeta 1: Robot Dreams (Destacado) (Azul Claro para la cifra) -->
+                <div class="card p-8 lg:p-10 md:col-span-1 bg-[var(--color-card-bg)] border-4 border-[var(--color-accent-strong)]">
+                    <!-- Subtítulo en coral -->
+                    <h2 class="text-2xl font-bold text-[var(--color-accent-strong)] mb-2">Caso de Éxito: Robot Dreams (2024)</h2>
+                    <p class="text-5xl font-extrabold text-[var(--color-primary-light)] mb-3">$5M</p>
+                    <p class="text-xl text-gray-400">Presupuesto con el que compitió en los Oscar contra producciones de $150M.</p>
+                </div>
+
+                <!-- Tarjeta 2: Hitos Oscar (Coral) -->
                 <div class="card p-8 lg:p-10 lg:col-span-1">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Nominaciones al Oscar 🏆</h2>
+                    <!-- Subtítulo en blanco -->
+                    <h2 class="text-2xl font-bold text-[var(--color-text-light)] mb-4">Nominaciones al Oscar 🏆</h2>
                     <ul class="space-y-3">
                         <li class="flex items-start">
                             <span class="text-[var(--color-accent-strong)] text-3xl mr-3">🎬</span>
                             <div>
-                                <strong class="text-lg text-gray-800">Chico y Rita (2011)</strong>
+                                <strong class="text-lg text-[var(--color-text-light)]">Chico y Rita (2011)</strong>
                             </div>
                         </li>
                         <li class="flex items-start">
                             <span class="text-[var(--color-accent-strong)] text-3xl mr-3">🥇</span>
                             <div>
-                                <strong class="text-lg text-gray-800">Klaus (2019)</strong> - ¡Ganador de 7 Premios Annie!
+                                <strong class="text-lg text-[var(--color-text-light)]">Klaus (2019)</strong> - ¡Ganador de 7 Premios Annie!
                             </div>
                         </li>
                         <li class="flex items-start">
                             <span class="text-[var(--color-accent-strong)] text-3xl mr-3">🤖</span>
                             <div>
-                                <strong class="text-lg text-gray-800">Robot Dreams (2024)</strong>
+                                <strong class="text-lg text-[var(--color-text-light)]">Robot Dreams (2024)</strong>
                             </div>
                         </li>
                     </ul>
                 </div>
                 
-                <!-- Tarjeta 3: Dato Histórico -->
+                <!-- Tarjeta 3: Dato Histórico (Naranja) -->
                 <div class="card p-8 lg:p-10 lg:col-span-2">
-                    <h2 class="text-2xl font-bold text-[var(--color-primary)] mb-4">Primer Largometraje en Color de TODA Europa</h2>
+                    <!-- Subtítulo en azul -->
+                    <h2 class="text-2xl font-bold text-[var(--color-text-light)] mb-4">Primer Largometraje en Color de TODA Europa</h2>
                     <p class="text-4xl font-extrabold text-[var(--color-accent-secondary)] leading-tight">"Garbancito de la Mancha" (1945)</p>
-                    <p class="text-lg text-gray-600 mt-2">Producido por Estudios Chamartín (La Edad de Oro: 1940-1951) con 300.000 dibujos.</p>
+                    <p class="text-lg text-gray-400 mt-2">Producido por Estudios Chamartín (La Edad de Oro: 1940-1951) con 300.000 dibujos.</p>
                 </div>
             </section>
         </div>
@@ -283,8 +306,8 @@
             // 2. Desactivar todos los botones (estilos inactivos)
             document.querySelectorAll('.tab-button').forEach(button => {
                 button.classList.remove('tab-active');
-                button.style.backgroundColor = 'var(--color-background-light)';
-                button.style.color = '#333';
+                button.style.backgroundColor = 'var(--color-card-bg)'; // Fondo oscuro de botón inactivo
+                button.style.color = 'var(--color-text-light)'; // Texto claro en inactivo
             });
 
             // 3. Mostrar la sección seleccionada y añadir animación
@@ -313,3 +336,4 @@
     </script>
 </body>
 </html>
+
